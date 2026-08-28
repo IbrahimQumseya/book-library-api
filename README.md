@@ -285,6 +285,13 @@ lsof -i :3000
 - Review the API documentation
 - Run tests to verify your setup
 
+## Screenshots / Demo
+
+| Screen | Preview |
+| --- | --- |
+| Swagger UI | ![Swagger UI](docs/screenshots/swagger-ui.png) |
+| API response example | ![API response](docs/screenshots/api-response.png) |
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
