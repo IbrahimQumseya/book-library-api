@@ -1,5 +1,13 @@
 # Book Library API
 
+RESTful NestJS API for managing books and hierarchically nested categories — with Swagger docs, pagination, validation, and PostgreSQL.
+
+> **Portfolio:** [ibrahimqumseya.github.io](https://ibrahimqumseya.github.io) · **Public repo** — open for review
+
+## Problem Solved
+
+Library and catalog systems need **nested categories** (e.g. Fiction → Science Fiction → Space Opera) and efficient book lookup. This API models infinite category nesting with breadcrumbs, CRUD for books/categories, and production-style patterns (DTO validation, TypeORM, Swagger, tests).
+
 ## Description
 
 The Book Library API is a RESTful service built with NestJS that manages books and their categories. It provides a hierarchical category system with infinite nesting capabilities and efficient book management features.
@@ -273,7 +281,7 @@ lsof -i :3000
 
 ### Getting Help
 
-- Check the [Issues](https://github.com/your-repo/issues) page
+- Check the [Issues](https://github.com/IbrahimQumseya/book-library-api/issues) page
 - Review the API documentation
 - Run tests to verify your setup
 
