@@ -1,3 +1,10 @@
+> REST API sample demonstrating backend patterns I integrate from **Angular** clients — hierarchical data, DTO validation, and clean module architecture.
+>
+> **Why this repo exists:** Public code sample for API design and NestJS module structure. In production Angular apps, I consume similar REST patterns via typed services, error handling, and cache strategies (TanStack Query / RxJS).
+>
+> **Live Angular portfolio:** [ibrahimqumseya.github.io](https://ibrahimqumseya.github.io/)
+
+
 # Book Library API
 
 RESTful NestJS API for managing books and hierarchically nested categories — with Swagger docs, pagination, validation, and PostgreSQL.
