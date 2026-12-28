@@ -48,11 +48,10 @@ cd book-library-api
 # Install dependencies
 npm install
 
-# Setup environment
-cp .env.example .env
+# Setup environment: create .env.dev (see "Environment Setup" below)
 
-# Start database (using Docker)
-docker-compose up -d
+# Start only the database (using Docker)
+docker compose up -d postgres
 
 # Start application in development mode
 npm run start:dev
@@ -65,19 +64,20 @@ Swagger documentation will be at `http://localhost:3000/api/docs`
 
 ### 1. Environment Setup
 
-Create a `.env` file with your configuration:
+Create a `.env.dev` file. The app loads `.env.<STAGE>`, and `npm run start:dev` sets `STAGE=dev`:
 
 ```env
 # Application
 PORT=3000
 NODE_ENV=development
+STAGE=dev
 
 # Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=your_username
-DB_PASSWORD=your_password
-DB_DATABASE=book_library
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_USER=postgres
+DATABASE_PASSWORD=postgres
+DATABASE_DATABASE_NAME=book_library
 ```
 
 ### 2. Database Setup
@@ -85,15 +85,15 @@ DB_DATABASE=book_library
 #### Using Docker (Recommended)
 ```bash
 # Start PostgreSQL container
-docker-compose up -d
+docker compose up -d postgres
 
 # View logs
-docker-compose logs -f
+docker compose logs -f postgres
 ```
 
 #### Using Local PostgreSQL
 1. Create a database named 'book_library'
-2. Update `.env` with your database credentials
+2. Update `.env.dev` with your database credentials
 
 ### 3. Application Setup
 
@@ -104,8 +104,7 @@ npm install
 # Build the application
 npm run build
 
-# Run database migrations
-npm run typeorm:run-migrations
+# No migration step: tables are created automatically unless NODE_ENV=production
 ```
 
 ## Running the Application
@@ -277,7 +276,7 @@ The API uses standard HTTP status codes and returns detailed error messages:
 docker-compose ps
 
 # View database logs
-docker-compose logs db
+docker compose logs postgres
 ```
 
 2. Port Already in Use
@@ -291,6 +290,10 @@ lsof -i :3000
 - Check the [Issues](https://github.com/IbrahimQumseya/book-library-api/issues) page
 - Review the API documentation
 - Run tests to verify your setup
+
+## Status
+
+Checked 2026-12-28: the API starts with a local PostgreSQL database, Swagger opens, and nested categories and books work. The automated tests were not run.
 
 ## Screenshots / Demo
 
